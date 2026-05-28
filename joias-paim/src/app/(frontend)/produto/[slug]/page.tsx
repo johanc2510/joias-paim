@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '@/lib/getPayload'
+import { ProductGallery } from '@/components/ProductGallery'
 
 type Props = {
   params: Promise<{
@@ -41,51 +41,16 @@ export default async function ProdutoPage({ params }: Props) {
   }
 
   const mainImage = product.mainImage
-  const category =
-    typeof product.category === 'object'
-      ? product.category
-      : null
+  const category = typeof product.category === 'object' ? product.category : null
 
   return (
     <main className="min-h-screen bg-white px-6 py-12 text-black">
       <section className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
-        <div>
-          <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
-            {mainImage?.url && (
-              <Image
-                src={mainImage.url}
-                alt={mainImage.alt || product.title}
-                fill
-                className="object-cover"
-                priority
-              />
-            )}
-          </div>
-
-          {product.gallery?.length > 0 && (
-            <div className="mt-4 grid grid-cols-3 gap-4">
-              {product.gallery.map((item: any, index: number) => {
-                const image = item.image
-
-                return (
-                  <div
-                    key={index}
-                    className="relative aspect-square overflow-hidden bg-neutral-100"
-                  >
-                    {image?.url && (
-                      <Image
-                        src={image.url}
-                        alt={image.alt || product.title}
-                        fill
-                        className="object-cover"
-                      />
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
+        <ProductGallery
+          title={product.title}
+          mainImage={mainImage}
+          gallery={product.gallery}
+        />
 
         <div className="lg:pt-10">
           <Link
@@ -131,8 +96,8 @@ export default async function ProdutoPage({ params }: Props) {
           </div>
 
           <a
-            href={`https://wa.me/5554981132033?text=Olá, tenho interesse na joia: ${encodeURIComponent(
-              product.title,
+            href={`https://wa.me/5554981132033?text=${encodeURIComponent(
+              `Olá, tenho interesse na joia: ${product.title}`,
             )}`}
             target="_blank"
             className="mt-8 inline-flex rounded-full bg-black px-8 py-3 text-sm uppercase tracking-widest text-white transition hover:bg-[#d4af37] hover:text-black"

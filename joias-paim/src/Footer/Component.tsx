@@ -1,31 +1,62 @@
-import { getCachedGlobal } from '@/utilities/getGlobals'
 import Link from 'next/link'
-import React from 'react'
 
-import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
-import { CMSLink } from '@/components/Link'
-import { Logo } from '@/components/Logo/Logo'
-
-export async function Footer() {
-  const footerData = await getCachedGlobal('footer', 1)()
-
-  const navItems = footerData?.navItems || []
-
+export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-black dark:bg-card text-white">
-      <div className="container py-8 gap-8 flex flex-col md:flex-row md:justify-between">
-        <Link className="flex items-center" href="/">
-          <Logo />
-        </Link>
-
-        <div className="flex flex-col-reverse items-start md:flex-row gap-4 md:items-center">
-          <ThemeSelector />
-          <nav className="flex flex-col md:flex-row gap-4">
-            {navItems.map(({ link }, i) => {
-              return <CMSLink className="text-white" key={i} {...link} />
-            })}
-          </nav>
+    <footer className="bg-[#111111] px-6 py-12 text-white">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+        <div>
+          <p className="text-lg font-light uppercase tracking-[0.25em]">
+            Joias Paim
+          </p>
+          <p className="mt-4 max-w-sm text-sm leading-7 text-neutral-400">
+            Joias selecionadas com elegância, delicadeza e acabamento especial
+            para momentos únicos.
+          </p>
         </div>
+
+        <div>
+          <p className="mb-4 text-sm uppercase tracking-widest text-[#d4af37]">
+            Navegação
+          </p>
+
+          <div className="flex flex-col gap-3 text-sm text-neutral-400">
+            <Link href="/" className="hover:text-white">
+              Início
+            </Link>
+            <Link href="/catalogo" className="hover:text-white">
+              Catálogo
+            </Link>
+            <Link href="/sobre" className="hover:text-white">
+              Sobre
+            </Link>
+            <Link href="/contato" className="hover:text-white">
+              Contato
+            </Link>
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-4 text-sm uppercase tracking-widest text-[#d4af37]">
+            Atendimento
+          </p>
+
+          <p className="text-sm leading-7 text-neutral-400">
+            Entre em contato pelo WhatsApp para consultar disponibilidade,
+            valores e detalhes das peças.
+          </p>
+
+          <a
+            href="https://wa.me/5554981132033"
+            target="_blank"
+            className="mt-5 inline-flex rounded-full border border-[#d4af37] px-5 py-2 text-xs uppercase tracking-widest text-[#d4af37] transition hover:bg-[#d4af37] hover:text-black"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-6 text-xs text-neutral-500">
+        © {new Date().getFullYear()} Joias Paim. Todos os direitos reservados.
       </div>
     </footer>
   )
